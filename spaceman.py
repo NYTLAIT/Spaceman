@@ -28,7 +28,11 @@ def is_word_guessed(secret_word, letters_guessed):
         bool: True only if all the letters of secret_word are in letters_guessed, False otherwise
     '''
     # TODO: Loop through the letters in the secret_word and check if a letter is not in lettersGuessed
-    pass
+    for char in secret_word:
+        if char not in letters_guessed:
+            return False
+    return True
+
 
 def get_guessed_word(secret_word, letters_guessed):
     '''
@@ -43,8 +47,13 @@ def get_guessed_word(secret_word, letters_guessed):
     '''
 
     #TODO: Loop through the letters in secret word and build a string that shows the letters that have been guessed correctly so far that are saved in letters_guessed and underscores for the letters that have not been guessed yet
-
-    pass
+    guessing = ''
+    for char in secret_word:
+        if char in letters_guessed:
+            guessing += char
+        else:
+            guessing += '_'
+    return guessing
 
 
 def is_guess_in_word(guess, secret_word):
@@ -60,10 +69,7 @@ def is_guess_in_word(guess, secret_word):
 
     '''
     #TODO: check if the letter guess is in the secret word
-
-    pass
-
-
+    return guess in secret_word # in returns bool expression, no need to do if, its an operator I think
 
 
 def spaceman(secret_word):
@@ -74,23 +80,42 @@ def spaceman(secret_word):
       secret_word (string): the secret word to guess.
 
     '''
-
-
     #TODO: show the player information about the game according to the project spec
+    print("Guess the word or Spaceman dies! Spaceman has 7 lives!")
+    letters_guessed = []
+    lives = 7
 
-    #TODO: Ask the player to guess one letter per round and check that it is only one letter
+    while True: 
 
-    #TODO: Check if the guessed letter is in the secret or not and give the player feedback
+        #TODO: Ask the player to guess one letter per round and check that it is only one letter
+        guess = input("Guess a letter: ")
+        while len(guess) != 1 or not guess.isalpha(): #.isalpha() means is a letter
+            guess = input('Please enter 1 letter: ')
 
-    #TODO: show the guessed word so far
-
-    #TODO: check if the game has been won or lost
-
-
-
-
-
+        #TODO: Check if the guessed letter is in the secret or not and give the player feedback
+        if is_guess_in_word(guess, secret_word):
+            print(f"\nWe savin' him! We savin' him!\n")
+        else:
+            lives -= 1
+            print(f'\nWomp Womp!\nYou now have {lives} lives.\n')
+        
+        #TODO: show the guessed word so far
+        letters_guessed.append(guess)
+        guessing = get_guessed_word(secret_word, letters_guessed)
+        print(f'Current status: {guessing}')
+        
+        #TODO: check if the game has been won or lost
+        if lives == 0:
+            print('\nSpaceman died! You have lost!')
+            print(f'The word was: {secret_word}')
+            return
+        elif is_word_guessed(secret_word, letters_guessed):
+            print('\nGood work soldier! You have saved Spaceman!')
+            return
 
 #These function calls that will start the game
 secret_word = load_word()
 spaceman(secret_word)
+
+# Repl no work if indented ex. must start on line 75 and call spaceman function instead of just doing 89 to 91
+# return exits out the function, dont return spaceman() unless won or lost
