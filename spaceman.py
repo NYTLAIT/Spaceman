@@ -6,7 +6,7 @@ def stringafy_a_list(list):
         string += char
     return string
 
-def load_word():
+def load_word(file):
     '''
     A function that reads a text file of words and randomly selects one to use as the secret word
         from the list.
@@ -14,7 +14,7 @@ def load_word():
     Returns: 
            string: The secret word to be used in the spaceman guessing game
     '''
-    f = open('words.txt', 'r')
+    f = open(file, 'r')
     words_list = f.readlines()
     f.close()
     
@@ -86,6 +86,15 @@ def spaceman(secret_word):
       secret_word (string): the secret word to guess.
 
     '''
+
+    # Which they wanna do
+
+    theme = input('Which theme would you like to play?\nChristmas | Spongebob | Halloween')
+    while theme != 'Christmas' or theme != 'Spongebob' or theme != 'Halloween':
+        theme = input('Please choose an available option!')
+    if theme == 'Christmas':
+        return 'Christmas.txt'
+
     #TODO: show the player information about the game according to the project spec
     print("Guess the word or Spaceman dies! Spaceman has 7 lives!")
     letters_guessed = []
