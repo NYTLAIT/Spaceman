@@ -1,5 +1,11 @@
 import random
 
+def stringafy_a_list(list):
+    string = ''
+    for char in list:
+        string += char
+    return string
+
 def load_word():
     '''
     A function that reads a text file of words and randomly selects one to use as the secret word
@@ -89,8 +95,11 @@ def spaceman(secret_word):
 
         #TODO: Ask the player to guess one letter per round and check that it is only one letter
         guess = input("Guess a letter: ")
-        while len(guess) != 1 or not guess.isalpha(): #.isalpha() means is a letter
-            guess = input('Please enter 1 letter: ')
+        while len(guess) != 1 or not guess.isalpha() or guess in letters_guessed or not guess: #.isalpha() means is a letter
+            if len(guess) != 1 or not guess.isalpha() or not guess:
+                guess = input('Please enter 1 letter: ')
+            elif guess in letters_guessed:
+                guess = input('Already picked! Try another letter: ')
 
         #TODO: Check if the guessed letter is in the secret or not and give the player feedback
         if is_guess_in_word(guess, secret_word):
@@ -103,6 +112,8 @@ def spaceman(secret_word):
         letters_guessed.append(guess)
         guessing = get_guessed_word(secret_word, letters_guessed)
         print(f'Current status: {guessing}')
+        letters_guessed_string = stringafy_a_list(letters_guessed)
+        print(f'Letters guessed: {letters_guessed_string}')
         
         #TODO: check if the game has been won or lost
         if lives == 0:
